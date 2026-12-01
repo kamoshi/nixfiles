@@ -1,4 +1,4 @@
-{ rolling, ... }:
+{ ... }:
 {
   networking.hosts."10.0.0.5" = [ "photos.internal" ];
 
@@ -8,7 +8,6 @@
 
   services.immich-public-proxy = {
     enable = true;
-    package = rolling.immich-public-proxy;
     immichUrl = "https://photos.internal";
     port = 9988;
     openFirewall = false;

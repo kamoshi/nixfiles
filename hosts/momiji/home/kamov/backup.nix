@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  rolling,
   pkgs,
   ...
 }:
@@ -35,7 +34,7 @@ let
       inherit name;
       runtimeInputs = [
         pkgs.coreutils
-        rolling.restic
+        pkgs.restic
       ]
       ++ runtimeInputs;
       text = ''
@@ -95,7 +94,7 @@ let
     name = "backup-to-path";
     runtimeInputs = [
       pkgs.coreutils
-      rolling.restic
+      pkgs.restic
       pkgs.util-linux
     ];
     text = ''
@@ -359,7 +358,7 @@ in
   };
 
   home.packages = [
-    rolling.restic
+    pkgs.restic
     resticSsd
     backupToPath
     backupToSsd

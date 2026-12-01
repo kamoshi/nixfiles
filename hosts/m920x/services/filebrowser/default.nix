@@ -1,4 +1,4 @@
-{ pkgs, rolling, ... }:
+{ pkgs, ... }:
 
 {
   services.unbound.settings.server.local-data = [
@@ -28,7 +28,7 @@
       WorkingDirectory = "/var/lib/filebrowser-quantum";
 
       ExecStart =
-        "${rolling.filebrowser-quantum}/bin/filebrowser-quantum -c ${./config.yml}";
+        "${pkgs.filebrowser-quantum}/bin/filebrowser-quantum -c ${./config.yml}";
 
       Restart = "on-failure";
       RestartSec = "5s";

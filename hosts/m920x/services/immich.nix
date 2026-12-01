@@ -1,4 +1,4 @@
-{ rolling, ... }:
+{ ... }:
 let
   photos = "/data/photo";
 in
@@ -9,7 +9,6 @@ in
 
   services.immich = {
     enable = true;
-    package = rolling.immich;
     host = "127.0.0.1";
     port = 2283;
     openFirewall = false;

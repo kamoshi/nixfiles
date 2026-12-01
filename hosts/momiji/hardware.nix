@@ -5,7 +5,6 @@
   config,
   lib,
   pkgs,
-  rolling,
   modulesPath,
   ...
 }:
@@ -25,7 +24,7 @@
   ];
 
   boot = {
-    kernelPackages = rolling.linuxPackages_latest;
+    kernelPackages = pkgs.linuxPackages_latest;
     kernelModules = [ "kvm-amd" ];
     extraModulePackages = [ ];
 
@@ -38,7 +37,7 @@
   };
 
   hardware.nvidia = {
-    package = rolling.linuxPackages_latest.nvidiaPackages.latest;
+    package = pkgs.linuxPackages_latest.nvidiaPackages.latest;
     open = true;
     modesetting.enable = true;
     powerManagement.enable = true;

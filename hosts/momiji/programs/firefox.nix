@@ -1,9 +1,9 @@
-{ rolling, ... }:
+{ pkgs, ... }:
 
 {
   programs.firefox = {
     enable = true;
-    package = rolling.firefox-devedition;
+    package = pkgs.firefox-devedition;
 
     preferences = {
       "widget.use-xdg-desktop-portal.file-picker" = 1;

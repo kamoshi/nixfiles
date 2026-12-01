@@ -1,4 +1,4 @@
-{ device, inventory, pkgs, rolling, ... }:
+{ device, inventory, pkgs, ... }:
 let
   endpoint = inventory.endpoints.calibre;
 in

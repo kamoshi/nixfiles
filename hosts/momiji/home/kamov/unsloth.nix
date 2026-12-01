@@ -1,9 +1,9 @@
-{ rolling, ... }:
+{ pkgs, ... }:
 let
-  unsloth = rolling.unsloth-desktop.override {
+  unsloth = pkgs.unsloth-desktop.override {
     buildFHSEnv =
       args:
-      rolling.buildFHSEnv (
+      pkgs.buildFHSEnv (
         args
         // {
           # PyTorch and NumPy wheels need the C++ runtime inside the FHS environment.

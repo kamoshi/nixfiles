@@ -187,6 +187,7 @@
     # Java
     jdk
     jdt-language-server
+    maven
   ];
 
   services.ratbagd.enable = true;
@@ -207,11 +208,11 @@
     autodetect = true;
   };
 
-  services.journald.extraConfig = ''
-    SystemMaxUse=1G
-    SystemKeepFree=2G
-    MaxRetentionSec=1month
-  '';
+  services.journald.settings.Journal = {
+    SystemMaxUse = "1G";
+    SystemKeepFree = "2G";
+    MaxRetentionSec = "1month";
+  };
 
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;

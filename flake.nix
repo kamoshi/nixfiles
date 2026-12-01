@@ -2,7 +2,7 @@
   description = "System configurations";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     rolling.url = "github:nixos/nixpkgs/nixos-unstable";
 
     nix-darwin = {
@@ -11,7 +11,7 @@
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -40,10 +40,10 @@
       inputs.nixpkgs.follows = "rolling";
     };
 
-    laya = {
-      url = "github:NandhaKishorM/laya";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # laya = {
+    #   url = "github:NandhaKishorM/laya";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
   };
 
   outputs =
