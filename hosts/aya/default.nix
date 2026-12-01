@@ -36,6 +36,7 @@ in
       "dosbox-x"
       "gh"
       "gpg"
+      "maven"
       "mpv"
       "pinentry-mac"
       "python"
