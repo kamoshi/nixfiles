@@ -34,6 +34,7 @@ in
     taps = [ ];
     brews = [
       "dosbox-x"
+      "dotnet"
       "gh"
       "gpg"
       "maven"
@@ -50,6 +51,7 @@ in
       "krita"
       "netnewswire"
       "steam"
+      "microsoft-teams"
       "vlc"
       "chatgpt"
       "codex"

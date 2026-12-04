@@ -44,7 +44,7 @@ in
     deno
     dust
     esbuild
-    ffmpeg-full
+    ffmpeg
     mupdf-headless
     ncdu
     nil

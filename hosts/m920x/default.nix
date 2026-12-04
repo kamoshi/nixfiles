@@ -16,6 +16,8 @@
       ./services/immich.nix
       ./services/navidrome.nix
       ./services/miniflux.nix
+      ./services/paperless.nix
+      ./services/syncthing.nix
       ./services/forgejo.nix
       ./services/jellyfin.nix
       # ./services/laya.nix
@@ -179,17 +181,6 @@
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIPeYt5Es7OB2z5EKC48XW/ziq2f8RtDhdODfSYISGJu kamov@aya"
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEelrqEvoCTbgjdN5W6SnIMZ3HrsbfOg3PE2van+XlR4 kamov@momiji"
     ];
-  };
-
-  # Run Syncthing as the kamov user at the system level.
-  services.syncthing = {
-    enable = true;
-    user = "kamov";
-    group = "users";
-    dataDir = "/home/kamov/.local/share/syncthing";
-    configDir = "/home/kamov/.config/syncthing";
-    openDefaultPorts = true;
-    settings = mesh config;
   };
 
   # Allow unfree packages

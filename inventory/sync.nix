@@ -64,4 +64,14 @@
       m920x = "/data/files";
     };
   };
+
+  paperless = {
+    id = "paperless";
+    label = "Paperless";
+    path = {
+      aya = "~/Desktop/Paperless";
+      momiji = "~/Desktop/Paperless";
+      m920x = "/data/paperless/consume";
+    };
+  };
 }
