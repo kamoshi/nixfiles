@@ -1,44 +1,35 @@
-{ config, device, inventory, mesh, ... }:
+{ config, mesh, ... }:
 let
-  endpoint = inventory.endpoints.syncthing;
+  meshSettings = mesh config;
 in
 {
   services.syncthing = {
     enable = true;
     user = "kamov";
     group = "users";
-    openDefaultPorts = false;
+    openDefaultPorts = true;
     configDir = "/home/kamov/.config/syncthing";
-    guiAddress = "${endpoint.bind}:${toString endpoint.port}";
+    guiAddress = "/run/syncthing/gui.sock";
 
-    settings = {
-      # The declarative configuration updater uses guiAddress for the REST API.
-      gui.enabled = true;
-
-      inherit (mesh config) devices folders;
+    settings = meshSettings // {
+      gui = (meshSettings.gui or { }) // {
+        unixSocketPermissions = "0660";
+      };
     };
-  };
-
-  services.caddy = {
-    enable = true;
-    virtualHosts.${endpoint.domains.internal}.extraConfig = ''
-      bind ${device.vpn.ip}
-      tls internal
-      reverse_proxy ${endpoint.bind}:${toString endpoint.port}
-    '';
-  };
-
-  services.blocky.settings.customDNS.mapping.${endpoint.domains.internal} = device.vpn.ip;
-
-  # Public Syncthing synchronization ports.
-  # Source: https://docs.syncthing.net/users/firewall.html
-  networking.firewall = {
-    allowedTCPPorts = [ 22000 ];
-    allowedUDPPorts = [ 22000 ];
-    interfaces.gensokyo.allowedTCPPorts = [ endpoint.port ];
   };
 
   systemd.services.syncthing = {
     environment.STNODEFAULTFOLDER = "true";
   };
+
+  services.blocky.settings.customDNS.mapping."syncthing.megumu.internal" = "10.0.0.1";
+
+  services.caddy.virtualHosts."syncthing.megumu.internal".extraConfig = ''
+    import tls_internal_ca
+
+    bind 10.0.0.1
+    reverse_proxy unix//run/syncthing/gui.sock {
+      header_up Host 127.0.0.1:8384
+    }
+  '';
 }

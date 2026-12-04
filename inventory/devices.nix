@@ -38,7 +38,7 @@ in
 
   # momiji
   momiji = {
-    id = "V5CJGN4-TTH7STB-XZA7PGZ-SRBVVM7-GDGS5VX-YMRNXVZ-55MFIMO-QTOYDAW";
+    id = "2YKQSFN-JXP4CZB-XGJCR36-TZK65RM-JLZWLLI-LC2CHKL-I6IOVFB-BX62KAT";
     name = "Momiji";
     type = Type.NixOS;
     arch = "x86_64-linux";

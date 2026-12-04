@@ -14,6 +14,8 @@
     ./hardware.nix
     ./wireguard.nix
     ./postgres.nix
+    ./caddy.nix
+    ./services/syncthing.nix
 
     ./programs/firefox.nix
     ./programs/kdeconnect.nix

@@ -28,14 +28,17 @@
     enable = true;
 
     interfaces.mesh = {
-      ips = [ "10.1.0.4/32" ];
+      ips = [
+        "10.1.0.4/32"
+        "fd00::4/128"
+      ];
 
       listenPort = 51820;
 
       privateKeyFile = config.sops.secrets.wireguard.path;
 
       postSetup = ''
-        ${pkgs.systemd}/bin/resolvectl dns mesh 10.1.0.1
+        ${pkgs.systemd}/bin/resolvectl dns mesh 10.1.0.1 fd00::1
         ${pkgs.systemd}/bin/resolvectl domain mesh '~.'
       '';
 
@@ -46,7 +49,10 @@
       peers = [
         {
           publicKey = "y3aDNpKwVEq6+nXd7mmybZjuPIsOhhAMXxwb91w6mx0=";
-          allowedIPs = [ "10.1.0.1/32" ];
+          allowedIPs = [
+            "10.1.0.1/32"
+            "fd00::1/128"
+          ];
           endpoint = "192.168.0.100:51820";
           persistentKeepalive = 25;
         }

@@ -33,13 +33,18 @@
         # Local DNS record
         local-zone = [
           "internal. static"
+          "momiji.internal. redirect"
+          "megumu.internal. redirect"
         ];
 
         local-data = [
           ''"m920x.internal. 3600 IN A 10.1.0.1"''
           ''"m920x.internal. 3600 IN AAAA fd00::1"''
-          ''"ca.internal. 3600 IN CNAME m920x.internal."''
-          ''"laya.internal. 3600 IN CNAME m920x.internal."''
+
+          ''"momiji.internal. 3600 IN A 10.1.0.4"''
+          ''"momiji.internal. 3600 IN AAAA fd00::4"''
+
+          ''"megumu.internal. 3600 IN A 10.0.0.1"''
         ];
 
         # DNSSEC validation
