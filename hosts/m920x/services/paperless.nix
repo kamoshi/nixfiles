@@ -3,9 +3,9 @@ let
   paperlessRoot = "/data/paperless";
 in
 {
-  services.unbound.settings.server.local-data = [
-    ''"paperless.internal. 3600 IN CNAME m920x.internal."''
-  ];
+  my.dns.records = ''
+    paperless IN CNAME m920x.internal.
+  '';
 
   sops.secrets."paperless/password" = {
     owner = "paperless";

@@ -3,9 +3,9 @@ let
   music = "/data/music";
 in
 {
-  services.unbound.settings.server.local-data = [
-    ''"music.internal. 3600 IN CNAME m920x.internal."''
-  ];
+  my.dns.records = ''
+    music IN CNAME m920x.internal.
+  '';
 
   services.navidrome = {
     enable = true;

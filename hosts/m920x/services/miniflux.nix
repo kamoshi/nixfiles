@@ -1,8 +1,8 @@
 { config, ... }:
 {
-  services.unbound.settings.server.local-data = [
-    ''"rss.internal. 3600 IN CNAME m920x.internal."''
-  ];
+  my.dns.records = ''
+    rss IN CNAME m920x.internal.
+  '';
 
   sops.secrets = {
     miniflux = {

@@ -13,6 +13,7 @@
   music = {
     id = "music";
     label = "Music";
+    ignorePerms = true;
     path = {
       momiji = "~/Music";
       m920x = "/data/music";

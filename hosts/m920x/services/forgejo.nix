@@ -1,8 +1,8 @@
 { pkgs, ... }:
 {
-  services.unbound.settings.server.local-data = [
-    ''"git.internal. 3600 IN CNAME m920x.internal."''
-  ];
+  my.dns.records = ''
+    git IN CNAME m920x.internal.
+  '';
 
   users.groups."git" = {};
 

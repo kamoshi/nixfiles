@@ -36,7 +36,7 @@
     '';
   };
 
-  services.unbound.settings.server.local-data = [
-    ''"ca.internal. 3600 IN CNAME m920x.internal."''
-  ];
+  my.dns.records = ''
+    ca IN CNAME m920x.internal.
+  '';
 }

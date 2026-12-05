@@ -3,6 +3,10 @@ let
   meshSettings = mesh config;
 in
 {
+  my.dns.records = ''
+    syncthing.m920x IN CNAME m920x.internal.
+  '';
+
   services.syncthing = {
     enable = true;
     user = "kamov";
@@ -21,10 +25,6 @@ in
   # Caddy needs to access the Syncthing GUI socket. The socket is owned by
   # Syncthing's primary group, which is `users` for this instance.
   systemd.services.caddy.serviceConfig.SupplementaryGroups = [ "users" ];
-
-  services.unbound.settings.server.local-data = [
-    ''"syncthing.m920x.internal. 3600 IN CNAME m920x.internal."''
-  ];
 
   services.caddy.virtualHosts."syncthing.m920x.internal".extraConfig = ''
     bind 10.1.0.1 [fd00::1] 10.0.0.5

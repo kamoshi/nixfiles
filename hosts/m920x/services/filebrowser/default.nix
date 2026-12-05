@@ -1,9 +1,9 @@
 { pkgs, ... }:
 
 {
-  services.unbound.settings.server.local-data = [
-    ''"files.internal. 3600 IN CNAME m920x.internal."''
-  ];
+  my.dns.records = ''
+    files IN CNAME m920x.internal.
+  '';
 
   systemd.services.filebrowser-quantum = {
     description = "FileBrowser Quantum";
