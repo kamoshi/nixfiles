@@ -1,10 +1,16 @@
-{ ... }:
-{
+{ lib, ... }:
 
-  networking.firewall.allowedTCPPorts = [
-    # http
-    80 443
-  ];
+{
+  networking.firewall.interfaces = lib.genAttrs
+    [ "mesh" "gensokyo" ]
+    (_: {
+      allowedTCPPorts = [ 80 443 ];
+      allowedUDPPorts = [ 443 ];
+    });
+
+  my.dns.records = ''
+    ca IN CNAME m920x.internal.
+  '';
 
   services.caddy = {
     enable = true;
@@ -35,8 +41,4 @@
       }
     '';
   };
-
-  my.dns.records = ''
-    ca IN CNAME m920x.internal.
-  '';
 }
