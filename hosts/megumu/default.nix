@@ -3,9 +3,7 @@
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
 {
-  config,
   pkgs,
-  vpn,
   ...
 }:
 let
@@ -15,13 +13,15 @@ in
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
+
+    # Networking
+    ./network.nix
+    ./dns.nix
+    ./caddy.nix
+    ./nginx.nix
+
     ./backup.nix
     ./automation.nix
-
-    # http + dns
-    ./dns.nix
-    ./nginx.nix
-    ./caddy.nix
 
     # api
     ./services/fukurou.nix
@@ -51,11 +51,6 @@ in
   # boot.loader.efi.efiSysMountPoint = "/boot/efi";
   # Define on which hard drive you want to install Grub.
   boot.loader.grub.device = "/dev/sda"; # or "nodev" for efi only
-
-  networking.hostName = "megumu"; # Define your hostname.
-  # Pick only one of the below networking options.
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-  # networking.networkmanager.enable = true;  # Easiest to use and most distros use this by default.
 
   # Set your time zone.
   time.timeZone = "Europe/Warsaw";
@@ -101,12 +96,6 @@ in
     defaultSopsFile = ./sops.yaml;
   };
 
-  sops.secrets = {
-    "wireguard" = {
-      mode = "0600";
-    };
-  };
-
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
@@ -129,8 +118,6 @@ in
   };
 
   networking = {
-    nftables.enable = true;
-
     firewall = {
       enable = true;
       allowedTCPPorts = [
@@ -172,41 +159,6 @@ in
         MaxAuthTries = 3;
         X11Forwarding = false;
       };
-    };
-  };
-
-  networking = {
-    interfaces.enp1s0.ipv6.addresses = [
-      {
-        address = "2a01:4f8:1c1b:dce8::1";
-        prefixLength = 64;
-      }
-    ];
-
-    defaultGateway6 = {
-      address = "fe80::1";
-      interface = "enp1s0";
-    };
-  };
-
-  # enable NAT
-  networking.nat.enable = true;
-  networking.nat.externalInterface = "enp1s0";
-  networking.nat.internalInterfaces = [ "gensokyo" ];
-  networking.firewall = {
-    allowedUDPPorts = [ 42069 ];
-  };
-
-  networking.wireguard.enable = true;
-  networking.wireguard.interfaces = {
-    gensokyo = {
-      # Path to the private key file.
-      privateKeyFile = config.sops.secrets."wireguard".path;
-
-      # ips        - IP address and subnet
-      # peers      - List of peers
-      # listenPort - Port to listen on
-      inherit (vpn) ips peers listenPort;
     };
   };
 
