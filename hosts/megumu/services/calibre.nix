@@ -23,7 +23,7 @@ in
     '';
   };
 
-  services.blocky = {
-    settings.customDNS.mapping.${endpoint.domains.internal} = device.vpn.ip;
-  };
+  my.dns.records = ''
+    ${builtins.head (builtins.split "\\." endpoint.domains.internal)} IN A ${device.vpn.ip}
+  '';
 }

@@ -22,7 +22,9 @@ in
     environment.STNODEFAULTFOLDER = "true";
   };
 
-  services.blocky.settings.customDNS.mapping."syncthing.megumu.internal" = "10.0.0.1";
+  my.dns.records = ''
+    syncthing.megumu IN A 10.0.0.1
+  '';
 
   services.caddy.virtualHosts."syncthing.megumu.internal".extraConfig = ''
     import tls_internal_ca

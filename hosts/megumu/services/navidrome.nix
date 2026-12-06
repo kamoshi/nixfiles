@@ -2,9 +2,9 @@
 {
   networking.hosts."10.0.0.5" = [ "music.internal" ];
 
-  services.blocky = {
-    settings.customDNS.mapping."music.internal" = "10.0.0.5";
-  };
+  my.dns.records = ''
+    music IN A 10.0.0.5
+  '';
 
   services.nginx.virtualHosts."music.kamoshi.org" = {
     enableACME = true;

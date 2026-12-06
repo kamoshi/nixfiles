@@ -1,6 +1,15 @@
 { config, lib, ... }:
+let
+  portNSD = 5354;
 
-{
+  mkFilter = name: {
+    inherit name;
+    url = "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/rpz/${name}.txt";
+    zonefile = "${config.services.unbound.stateDir}/${name}.rpz";
+    rpz-log = true;
+    rpz-log-name = name;
+  };
+in {
   options = {
     my.dns.records = lib.mkOption {
       type = lib.types.lines;
@@ -17,11 +26,12 @@
 
     services.nsd = {
       enable = true;
+      port = portNSD;
+
       interfaces = [
         "127.0.0.1"
         "::1"
       ];
-      port = 5354;
 
       zones."internal".data = ''
         $ORIGIN internal.
@@ -58,6 +68,9 @@
       settings = {
         server = {
           port = 53;
+          do-ip4 = true;
+          do-ip6 = true;
+
           interface = [
             "10.1.0.1"
             "fd00::1"
@@ -86,45 +99,20 @@
           do-not-query-localhost = false;
         };
 
-        # NSD is authoritative-only, so use a stub zone for internal DNS.
         stub-zone = [
           {
             name = "internal.";
-            stub-addr = [ "127.0.0.1@5354" ];
-          }
-        ];
-
-        # Keep Unbound as the client-facing recursive resolver for public DNS.
-        forward-zone = [
-          {
-            name = ".";
-            forward-tls-upstream = true;
-
-            forward-addr = [
-              "9.9.9.9@853#dns.quad9.net"
-              "149.112.112.112@853#dns.quad9.net"
+            stub-addr = [
+              "127.0.0.1@${toString portNSD}"
+              "::1@${toString portNSD}"
             ];
-
-            # Fallback to recursive resolution on SERVFAIL
-            forward-first = true;
           }
         ];
 
         rpz = [
-          {
-            name = "tif.medium";
-            url = "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/rpz/tif.medium.txt";
-            zonefile = "${config.services.unbound.stateDir}/tif.medium.rpz";
-            rpz-log = true;
-            rpz-log-name = "tif.medium";
-          }
-          {
-            name = "nsfw";
-            url = "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/rpz/nsfw.txt";
-            zonefile = "${config.services.unbound.stateDir}/nsfw.rpz";
-            rpz-log = true;
-            rpz-log-name = "nsfw";
-          }
+          (mkFilter "pro")
+          (mkFilter "tif")
+          (mkFilter "nsfw")
         ];
       };
     };

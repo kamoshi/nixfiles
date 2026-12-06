@@ -2,9 +2,9 @@
 {
   networking.hosts."10.0.0.5" = [ "rss.internal" ];
 
-  services.blocky = {
-    settings.customDNS.mapping."rss.internal" = "10.0.0.5";
-  };
+  my.dns.records = ''
+    rss IN A 10.0.0.5
+  '';
 
   services.nginx.virtualHosts."rss.kamoshi.org" = {
     enableACME = true;

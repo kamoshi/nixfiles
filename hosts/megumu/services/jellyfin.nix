@@ -6,7 +6,7 @@ in
 {
   networking.hosts.${ip} = [ domain ];
 
-  services.blocky = {
-    settings.customDNS.mapping.${domain} = ip;
-  };
+  my.dns.records = ''
+    media IN A ${ip}
+  '';
 }

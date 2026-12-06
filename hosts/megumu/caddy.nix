@@ -26,10 +26,10 @@
     '';
   };
 
-  services.blocky.settings.customDNS.mapping = {
-    "ca.internal" = "10.0.0.5";
-    "paperless.internal" = "10.0.0.5";
-  };
+  my.dns.records = ''
+    ca       IN A 10.0.0.5
+    paperless IN A 10.0.0.5
+  '';
 
   networking.hosts."10.0.0.5" = [ "paperless.internal" ];
 }

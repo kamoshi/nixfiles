@@ -2,9 +2,9 @@
 {
   networking.hosts."10.0.0.5" = [ "photos.internal" ];
 
-  services.blocky = {
-    settings.customDNS.mapping."photos.internal" = "10.0.0.5";
-  };
+  my.dns.records = ''
+    photos IN A 10.0.0.5
+  '';
 
   services.immich-public-proxy = {
     enable = true;

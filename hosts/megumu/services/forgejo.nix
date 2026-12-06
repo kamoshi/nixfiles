@@ -5,9 +5,9 @@ in
 {
   networking.hosts."10.0.0.5" = [ "git.internal" ];
 
-  services.blocky = {
-    settings.customDNS.mapping."git.internal" = "10.0.0.5";
-  };
+  my.dns.records = ''
+    git IN A 10.0.0.5
+  '';
 
   services.anubis.instances = {
    forgejo = {

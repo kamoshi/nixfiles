@@ -19,8 +19,8 @@ in
     ./automation.nix
 
     # http + dns
+    ./dns.nix
     ./nginx.nix
-    ./unbound.nix
     ./caddy.nix
 
     # api
