@@ -8,8 +8,10 @@
 
   services.caddy = {
     enable = true;
+    enableReload = false;
 
     globalConfig = ''
+      admin off
       acme_ca https://ca.internal/acme/local/directory
       acme_ca_root /etc/caddy/ca-root.crt
     '';
@@ -27,9 +29,9 @@
   };
 
   my.dns.records = ''
-    ca       IN A 10.0.0.5
-    paperless IN A 10.0.0.5
+    ca        IN AAAA fd01::2
+    paperless IN AAAA fd01::2
   '';
 
-  networking.hosts."10.0.0.5" = [ "paperless.internal" ];
+  networking.hosts."fd01::2" = [ "paperless.internal" ];
 }

@@ -47,12 +47,12 @@ in {
         @       IN NS m920x.internal.
         m920x   IN AAAA fd00::1
         momiji  IN AAAA fd00::4
-        megumu  IN A    10.0.0.1
+        megumu  IN AAAA fd01::1
 
         ; Preserve the previous Unbound redirect behavior for other names
         ; beneath these host zones.
         *.momiji IN AAAA fd00::4
-        *.megumu IN A 10.0.0.1
+        *.megumu IN AAAA fd01::1
 
         ${config.my.dns.records}
       '';
@@ -68,6 +68,8 @@ in {
           do-ip6 = true;
 
           interface = [
+            "127.0.0.1"
+            "::1"
             "fd00::1"
           ];
 

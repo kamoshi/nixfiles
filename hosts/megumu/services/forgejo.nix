@@ -3,10 +3,10 @@ let
   sock = "/run/anubis/anubis-forgejo/anubis.sock";
 in
 {
-  networking.hosts."10.0.0.5" = [ "git.internal" ];
+  networking.hosts."fd01::2" = [ "git.internal" ];
 
   my.dns.records = ''
-    git IN A 10.0.0.5
+    git IN AAAA fd01::2
   '';
 
   services.anubis.instances = {

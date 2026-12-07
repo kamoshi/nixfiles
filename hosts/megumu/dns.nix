@@ -27,7 +27,6 @@ in {
       port = portNSD;
 
       interfaces = [
-        "127.0.0.1"
         "::1"
       ];
 
@@ -44,7 +43,7 @@ in {
         )
 
         @       IN NS megumu.internal.
-        megumu  IN A    10.0.0.1
+        megumu  IN AAAA fd01::1
         ${config.my.dns.records}
       '';
     };
@@ -61,14 +60,15 @@ in {
           do-ip6 = true;
 
           interface = [
-            "0.0.0.0"
-            "::0"
+            "127.0.0.1"
+            "::1"
+            "fd01::1"
           ];
 
           access-control = [
             "127.0.0.0/8 allow"
             "::1 allow"
-            "10.0.0.0/24 allow"
+            "fd01::/64 allow"
           ];
 
           module-config = ''"respip validator iterator"'';
@@ -99,7 +99,6 @@ in {
           {
             name = "internal.";
             stub-addr = [
-              "127.0.0.1@${toString portNSD}"
               "::1@${toString portNSD}"
             ];
           }

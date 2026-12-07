@@ -1,9 +1,9 @@
 { ... }:
 {
-  networking.hosts."10.0.0.5" = [ "rss.internal" ];
+  networking.hosts."fd01::2" = [ "rss.internal" ];
 
   my.dns.records = ''
-    rss IN A 10.0.0.5
+    rss IN AAAA fd01::2
   '';
 
   services.nginx.virtualHosts."rss.kamoshi.org" = {

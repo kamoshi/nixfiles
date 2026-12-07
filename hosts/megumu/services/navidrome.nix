@@ -1,9 +1,9 @@
 { ... }:
 {
-  networking.hosts."10.0.0.5" = [ "music.internal" ];
+  networking.hosts."fd01::2" = [ "music.internal" ];
 
   my.dns.records = ''
-    music IN A 10.0.0.5
+    music IN AAAA fd01::2
   '';
 
   services.nginx.virtualHosts."music.kamoshi.org" = {

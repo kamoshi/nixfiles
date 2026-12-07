@@ -27,7 +27,7 @@ in
   systemd.services.caddy.serviceConfig.SupplementaryGroups = [ "users" ];
 
   services.caddy.virtualHosts."syncthing.m920x.internal".extraConfig = ''
-    bind [fd00::1] 10.0.0.5
+    bind [fd00::1] [fd01::2]
     tls internal
 
     reverse_proxy unix//run/syncthing/gui.sock {

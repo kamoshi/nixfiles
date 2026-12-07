@@ -31,7 +31,7 @@ in
       kamov = ../hosts/aya/home/kamov.nix;
     };
     vpn = {
-      ip = "10.0.0.4";
+      ip = "fd01::5";
       pubkey = "sJ5ri5XPMgsMsHTZVR9mzo02JRubA13Zoh6lKNMTqEE=";
     };
   };
@@ -49,7 +49,7 @@ in
     ];
     home = import ../hosts/momiji/home { inherit inputs; };
     vpn = {
-      ip = "10.0.0.2";
+      ip = "fd01::3";
       pubkey = "bJx1OJDnDCC7kEhiLtBUbrz11ZXMfpn/7mE+JFAL2WY=";
     };
   };
@@ -68,7 +68,7 @@ in
       ../hosts/m920x
     ];
     vpn = {
-      ip = "10.0.0.5";
+      ip = "fd01::2";
       pubkey = "WZj6OKH/a0WPfj6npR1xBvNN0sX+mkBoQ88vM4MSxgs=";
     };
   };
@@ -78,7 +78,7 @@ in
     id = "C7YIZDV-2PYEKKM-T2ZOOKR-FCJUXU3-I4AOAWP-Y7HT663-JQNICD5-56BTCAC";
     name = "Hatate";
     vpn = {
-      ip = "10.0.0.3";
+      ip = "fd01::4";
       pubkey = "32PZKaWNzCwpCZVhLOGal/Pupe/gDVLDeEfdjlsM7y0=";
     };
   };
@@ -97,7 +97,7 @@ in
       kamov = ../hosts/megumu/home/kamov.nix;
     };
     vpn = {
-      ip = "10.0.0.1";
+      ip = "fd01::1";
       pubkey = "DML57aZ4EKYT330ncFL5j6aj4wlWyArfKzwjuCF0jAs=";
       server = true;
       endpoint = "94.130.182.219";

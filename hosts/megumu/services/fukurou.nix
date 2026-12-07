@@ -10,14 +10,14 @@ in
   services.caddy = {
     enable = true;
     virtualHosts.${endpoint.domains.internal}.extraConfig = ''
-      bind ${device.vpn.ip}
+      bind [${device.vpn.ip}]
       tls internal
-      reverse_proxy ${endpoint.bind}:${toString endpoint.internalPort}
+      reverse_proxy [${endpoint.bind}]:${toString endpoint.internalPort}
     '';
   };
 
   my.dns.records = ''
-    ${builtins.head (builtins.split "\\." endpoint.domains.internal)} IN A ${device.vpn.ip}
+    ${builtins.head (builtins.split "\\." endpoint.domains.internal)} IN AAAA ${device.vpn.ip}
   '';
 
   services.nginx = {
@@ -27,7 +27,7 @@ in
       forceSSL = true;
       enableACME = true;
       locations."/" = {
-        proxyPass = "http://${endpoint.bind}:${toString endpoint.port}";
+        proxyPass = "http://[${endpoint.bind}]:${toString endpoint.port}";
       };
     };
   };

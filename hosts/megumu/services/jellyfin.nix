@@ -1,12 +1,12 @@
 { ... }:
 let
-  ip = "10.0.0.5";
+  ip = "fd01::2";
   domain = "media.internal";
 in
 {
   networking.hosts.${ip} = [ domain ];
 
   my.dns.records = ''
-    media IN A ${ip}
+    media IN AAAA ${ip}
   '';
 }

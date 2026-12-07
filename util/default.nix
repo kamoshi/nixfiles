@@ -163,9 +163,9 @@ let
       publicKey = device.vpn.pubkey;
       allowedIPs =
         if isVpnServer local then
-          [ "${device.vpn.ip}/32" ]
+          [ "${device.vpn.ip}/128" ]
         else
-          [ "10.0.0.0/24" ];
+          [ "fd01::/64" ];
     }
     // lib.optionalAttrs (isVpnServer device) {
       endpoint = "${device.vpn.endpoint}:${toString listenPort}";
@@ -176,7 +176,7 @@ let
     [Peer]
     PublicKey = ${device.vpn.pubkey}
     AllowedIPs = ${lib.concatStringsSep ", " (
-      if isVpnServer local then [ "${device.vpn.ip}/32" ] else [ "10.0.0.0/24" ]
+      if isVpnServer local then [ "${device.vpn.ip}/128" ] else [ "fd01::/64" ]
     )}
     ${lib.optionalString (isVpnServer device) ''
       Endpoint = ${device.vpn.endpoint}:${toString listenPort}
@@ -348,14 +348,14 @@ in
       peers = vpnPeersFor { inherit devices key; };
     in
     {
-      ips = [ "${local.vpn.ip}/24" ];
+      ips = [ "${local.vpn.ip}/64" ];
       inherit listenPort;
 
       peers = map (mkWireGuardPeer listenPort local) peers;
 
       text = ''
         [Interface]
-        Address = ${local.vpn.ip}/24
+        Address = ${local.vpn.ip}/64
         ListenPort = ${toString listenPort}
         PrivateKey = <private_key>
 

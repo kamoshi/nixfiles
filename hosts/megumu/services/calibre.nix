@@ -17,13 +17,13 @@ in
   services.caddy = {
     enable = true;
     virtualHosts.${endpoint.domains.internal}.extraConfig = ''
-      bind ${device.vpn.ip}
+      bind [${device.vpn.ip}]
       tls internal
       reverse_proxy ${endpoint.bind}:${toString endpoint.port}
     '';
   };
 
   my.dns.records = ''
-    ${builtins.head (builtins.split "\\." endpoint.domains.internal)} IN A ${device.vpn.ip}
+    ${builtins.head (builtins.split "\\." endpoint.domains.internal)} IN AAAA ${device.vpn.ip}
   '';
 }

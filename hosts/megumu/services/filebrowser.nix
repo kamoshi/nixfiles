@@ -1,8 +1,8 @@
 { ... }:
 {
-  networking.hosts."10.0.0.5" = [ "files.internal" ];
+  networking.hosts."fd01::2" = [ "files.internal" ];
 
   my.dns.records = ''
-    files IN A 10.0.0.5
+    files IN AAAA fd01::2
   '';
 }

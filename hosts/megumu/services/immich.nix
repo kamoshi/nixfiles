@@ -1,9 +1,9 @@
 { ... }:
 {
-  networking.hosts."10.0.0.5" = [ "photos.internal" ];
+  networking.hosts."fd01::2" = [ "photos.internal" ];
 
   my.dns.records = ''
-    photos IN A 10.0.0.5
+    photos IN AAAA fd01::2
   '';
 
   services.immich-public-proxy = {
@@ -69,7 +69,7 @@
       IPAddressDeny = "any";
       IPAddressAllow = [
         "localhost"
-        "10.0.0.5/32"
+        "fd01::2/128"
       ];
 
       # Privilege restrictions

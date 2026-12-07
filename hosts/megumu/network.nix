@@ -2,7 +2,7 @@
 
 {
   sops.secrets."wireguard" = {
-    mode = "0440";
+    mode = "0640";
     owner = "root";
     group = "systemd-network";
     restartUnits = [ "systemd-networkd.service" ];
@@ -63,11 +63,12 @@
         matchConfig.Name = "gensokyo";
 
         address = [
-          "10.0.0.1/24"
+          "fd01::1/64"
         ];
 
         networkConfig = {
           ConfigureWithoutCarrier = true;
+          IPv6Forwarding = true;
         };
 
         linkConfig.RequiredForOnline = "no";
@@ -88,20 +89,20 @@
 
       wireguardPeers = [
         {
-          PublicKey = "sJ5ri5XPMgsMsHTZVR9mzo02JRubA13Zoh6lKNMTqEE=";
-          AllowedIPs = [ "10.0.0.4/32" ];
+          PublicKey = "WZj6OKH/a0WPfj6npR1xBvNN0sX+mkBoQ88vM4MSxgs=";
+          AllowedIPs = [ "fd01::2/128" ];
         }
         {
           PublicKey = "bJx1OJDnDCC7kEhiLtBUbrz11ZXMfpn/7mE+JFAL2WY=";
-          AllowedIPs = [ "10.0.0.2/32" ];
-        }
-        {
-          PublicKey = "WZj6OKH/a0WPfj6npR1xBvNN0sX+mkBoQ88vM4MSxgs=";
-          AllowedIPs = [ "10.0.0.5/32" ];
+          AllowedIPs = [ "fd01::3/128" ];
         }
         {
           PublicKey = "32PZKaWNzCwpCZVhLOGal/Pupe/gDVLDeEfdjlsM7y0=";
-          AllowedIPs = [ "10.0.0.3/32" ];
+          AllowedIPs = [ "fd01::4/128" ];
+        }
+        {
+          PublicKey = "sJ5ri5XPMgsMsHTZVR9mzo02JRubA13Zoh6lKNMTqEE=";
+          AllowedIPs = [ "fd01::5/128" ];
         }
       ];
     };

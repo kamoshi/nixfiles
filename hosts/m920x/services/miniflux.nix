@@ -34,7 +34,7 @@
     enable = true;
 
     virtualHosts."rss.internal".extraConfig = ''
-      bind [fd00::1] 10.0.0.5
+      bind [fd00::1] [fd01::2]
       tls internal
       reverse_proxy unix//run/miniflux/server.sock
     '';

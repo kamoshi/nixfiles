@@ -111,9 +111,6 @@ in
   ];
 
   boot.kernel.sysctl = {
-    "net.ipv4.ip_forward" = true;
-    "net.ipv4.ip_nonlocal_bind" = true;
-    "net.ipv6.ip_nonlocal_bind" = true;
     "kernel.panic" = 10;
   };
 
@@ -167,7 +164,7 @@ in
 
     ignoreIP = [
       # Wireguard IPs
-      "10.0.0.0/24"
+      "fd01::/64"
       # Loopback addresses
       "127.0.0.0/8"
     ];
