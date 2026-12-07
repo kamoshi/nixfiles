@@ -44,7 +44,6 @@ in
     ../../../../home/bash.nix
     ../../../../home/fish
     ../../../../home/nvim.nix
-    ../../../../home/rust.nix
   ];
 
   home = {

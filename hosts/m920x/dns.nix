@@ -29,7 +29,6 @@ in {
       port = portNSD;
 
       interfaces = [
-        "127.0.0.1"
         "::1"
       ];
 
@@ -98,7 +97,6 @@ in {
           {
             name = "internal.";
             stub-addr = [
-              "127.0.0.1@${toString portNSD}"
               "::1@${toString portNSD}"
             ];
           }

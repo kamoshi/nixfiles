@@ -22,8 +22,10 @@
   };
 
   services = {
-    resolved.enable = true;
-    caddy.enable = true;
+    resolved = {
+      enable = true;
+      settings.Resolve.LLMNR = "no";
+    };
   };
 
   networking = {

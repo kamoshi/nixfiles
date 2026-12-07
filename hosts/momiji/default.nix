@@ -170,13 +170,17 @@
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-    age
-    curl
+    # dev
     dig
-    fd
     gcc
     git
     gnumake
+    openssl
+    pkg-config
+
+    age
+    curl
+    fd
     ncdu
     python3
     ripgrep
@@ -186,9 +190,17 @@
     wget
     parallel-full
 
+
+    # Rust
+    rust-analyzer
+    rustc
+    cargo
+    cargo-outdated
+    clippy
+
     # Java
-    jdk
     jdt-language-server
+    jdk
     maven
   ];
 

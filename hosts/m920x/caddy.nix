@@ -14,6 +14,11 @@
 
   services.caddy = {
     enable = true;
+    enableReload = false;
+
+    globalConfig = ''
+      admin off
+    '';
 
     virtualHosts."ca.internal".extraConfig = ''
       tls internal

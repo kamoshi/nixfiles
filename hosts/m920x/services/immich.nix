@@ -32,7 +32,9 @@ in
       };
     };
 
-    machine-learning.enable = true;
+    machine-learning = {
+      enable = true;
+    };
   };
 
   systemd.tmpfiles.rules = [

@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1788864436,
-        "narHash": "sha256-IxgA4AkhZaKWQrr2WiyHbXSScbd+drV7275msmg0XG4=",
+        "lastModified": 1796648520,
+        "narHash": "sha256-WApivC3/ojHshpTzKJNRucBxW7hAYgXJJYj8ebumA14=",
         "owner": "kamoshi",
         "repo": "fukurou",
-        "rev": "7d3797f8498cbd95b35997ceffab16497528771b",
+        "rev": "23665b95a3ae30822b8acfd7addef0cd2cceb245",
         "type": "github"
       },
       "original": {
