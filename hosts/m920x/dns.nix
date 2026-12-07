@@ -46,15 +46,12 @@ in {
         )
 
         @       IN NS m920x.internal.
-        m920x   IN A    10.1.0.1
         m920x   IN AAAA fd00::1
-        momiji  IN A    10.1.0.4
         momiji  IN AAAA fd00::4
         megumu  IN A    10.0.0.1
 
         ; Preserve the previous Unbound redirect behavior for other names
         ; beneath these host zones.
-        *.momiji IN A 10.1.0.4
         *.momiji IN AAAA fd00::4
         *.megumu IN A 10.0.0.1
 
@@ -72,7 +69,6 @@ in {
           do-ip6 = true;
 
           interface = [
-            "10.1.0.1"
             "fd00::1"
           ];
 
@@ -82,7 +78,6 @@ in {
           # Allow DNS requests from the mesh network
           access-control = [
             # mesh
-            "10.1.0.0/24 allow"
             "fd00::/64 allow"
             # localhost
             "127.0.0.0/8 allow"

@@ -23,8 +23,8 @@
       # ./services/laya.nix
 
       ./services/fukurou.nix
-      ./services/suzume.nix
-      ./services/filebrowser
+      # ./services/suzume.nix
+      # ./services/filebrowser
     ];
 
   sops = {

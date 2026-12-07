@@ -21,7 +21,7 @@ in
 
   services.paperless = {
     enable = true;
-    address = "127.0.0.1";
+    address = "::1";
     port = 28981;
     domain = "paperless.internal";
 
@@ -70,8 +70,8 @@ in
   };
 
   services.caddy.virtualHosts."paperless.internal".extraConfig = ''
-    bind 10.1.0.1 [fd00::1] 10.0.0.5
+    bind [fd00::1] 10.0.0.5
     tls internal
-    reverse_proxy 127.0.0.1:28981
+    reverse_proxy [::1]:28981
   '';
 }

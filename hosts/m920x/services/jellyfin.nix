@@ -6,13 +6,6 @@
 
   users.users.jellyfin.extraGroups = [ "render" "video" ];
 
-  networking.firewall = {
-    enable = true;
-
-    allowedTCPPorts = [ 8096 ];
-    allowedUDPPorts = [ ];
-  };
-
   services.jellyfin = {
     enable = true;
     openFirewall = false;
@@ -33,7 +26,7 @@
     enable = true;
 
     virtualHosts."media.internal".extraConfig = ''
-      bind 10.1.0.1 [fd00::1] 10.0.0.5
+      bind [fd00::1] 10.0.0.5
       tls internal
       reverse_proxy 127.0.0.1:8096
     '';

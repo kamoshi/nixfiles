@@ -41,10 +41,7 @@
       wireguardPeers = [
         {
           PublicKey = "y3aDNpKwVEq6+nXd7mmybZjuPIsOhhAMXxwb91w6mx0=";
-          AllowedIPs = [
-            "10.1.0.1/32"
-            "fd00::1/128"
-          ];
+          AllowedIPs = [ "fd00::1/128" ];
           Endpoint = "192.168.0.100:51820";
           PersistentKeepalive = 25;
         }
@@ -55,16 +52,8 @@
       matchConfig.Name = "mesh";
       linkConfig.RequiredForOnline = "no";
       domains = [ "~." ];
-
-      address = [
-        "10.1.0.4/32"
-        "fd00::4/128"
-      ];
-
-      dns = [
-        "10.1.0.1"
-        "fd00::1"
-      ];
+      address = [ "fd00::4/128" ];
+      dns = [ "fd00::1" ];
     };
   };
 

@@ -33,7 +33,7 @@ in
   };
 
   services.caddy.virtualHosts."laya.internal".extraConfig = ''
-    bind 10.1.0.1 [fd00::1] 10.0.0.5
+    bind [fd00::1] 10.0.0.5
     tls internal
     reverse_proxy 127.0.0.1:8000
   '';

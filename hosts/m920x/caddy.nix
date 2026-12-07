@@ -17,10 +17,10 @@
 
     virtualHosts."ca.internal".extraConfig = ''
       tls internal
-      bind 10.0.0.5 10.1.0.1 [fd00::1]
+      bind [fd00::1] 10.0.0.5
 
       @megumu remote_ip 10.0.0.1
-      @momiji remote_ip 10.1.0.4 fd00::4
+      @momiji remote_ip fd00::4
 
       acme_server @megumu {
         ca local

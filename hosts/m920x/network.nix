@@ -86,24 +86,15 @@
         wireguardPeers = [
           {
             PublicKey = "n/W27VjB9H9ob7lSDdg4S24FolEO2Z+EHdmcxpIrdS0=";
-            AllowedIPs = [
-              "10.1.0.2/32"
-              "fd00::2/128"
-            ];
+            AllowedIPs = [ "fd00::2/128" ];
           }
           {
             PublicKey = "xD5dmISm+sT18seGRR/i4O0dAQdveRY3Xje6PewK1lI=";
-            AllowedIPs = [
-              "10.1.0.3/32"
-              "fd00::3/128"
-            ];
+            AllowedIPs = [ "fd00::3/128" ];
           }
           {
             PublicKey = "bJx1OJDnDCC7kEhiLtBUbrz11ZXMfpn/7mE+JFAL2WY=";
-            AllowedIPs = [
-              "10.1.0.4/32"
-              "fd00::4/128"
-            ];
+            AllowedIPs = [ "fd00::4/128" ];
           }
         ];
       };
@@ -125,16 +116,8 @@
         matchConfig.Name = "mesh";
         linkConfig.RequiredForOnline = "no";
         domains = [ "~internal" ];
-
-        address = [
-          "10.1.0.1/24"
-          "fd00::1/64"
-        ];
-
-        dns = [
-          "10.1.0.1"
-          "fd00::1"
-        ];
+        address = [ "fd00::1/64" ];
+        dns = [ "fd00::1" ];
       };
     };
   };
