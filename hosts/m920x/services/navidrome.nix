@@ -10,6 +10,7 @@ in
   services.navidrome = {
     enable = true;
     settings = {
+      ShareURL = "https://music.kamoshi.org";
       Address = "unix:/server.socket";
       UnixSocketPerm = "0660";
       MusicFolder = music;

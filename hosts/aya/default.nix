@@ -1,9 +1,4 @@
-{
-  self,
-  device,
-  rolling,
-  ...
-}:
+{ self, device, ... }:
 let
   user = "kamov";
 in
@@ -51,6 +46,7 @@ in
       "krita"
       "netnewswire"
       "steam"
+      "nolight132/tap/sonora"
       "microsoft-teams"
       "vlc"
       "chatgpt"
@@ -147,6 +143,7 @@ in
           "/Applications/Obsidian.app"
           "/Applications/calibre.app"
           "/Applications/Proton Mail.app"
+          "/Applications/Sonora.app"
           "/Applications/Ghostty.app"
           "/Applications/Discord.app"
         ];
