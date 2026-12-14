@@ -13,6 +13,7 @@
       ./dns.nix
       ./caddy.nix
 
+      ./services/harmonia.nix
       ./services/attic.nix
       ./services/immich.nix
       ./services/navidrome.nix
