@@ -34,8 +34,7 @@ in
     ./services/miniflux.nix
     ./services/navidrome.nix
     ./services/syncthing.nix
-    ./services/jellyfin.nix
-    ./services/filebrowser.nix
+    ./services/tarpit.nix
 
     # ./services/xray.nix
 
@@ -43,6 +42,38 @@ in
     # ./services/glance.nix
     # ./services/woodpecker.nix
   ];
+
+  nix = {
+    optimise = {
+      automatic = true;
+      dates = [ "weekly" ];
+    };
+
+    gc = {
+      automatic = true;
+      dates = "daily";
+      options = "--delete-older-than 14d";
+    };
+
+    settings = {
+      auto-optimise-store = true;
+
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
+
+      substituters = [
+        "https://cache.nixos.org/"
+        "https://cache.internal/public"
+      ];
+
+      trusted-public-keys = [
+        "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+        "public:n5UH+BEYbbqsgK/CGAYJomrmaD/zYTJ8BstI7+QB7TI="
+      ];
+    };
+  };
 
   # Use the GRUB 2 boot loader.
   boot.loader.grub.enable = true;
@@ -78,17 +109,6 @@ in
   #   keyMap = "us";
   #   useXkbConfig = true; # use xkb.options in tty.
   # };
-
-  nix.settings = {
-    experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
-  };
-
-  nix = {
-    package = pkgs.nix;
-  };
 
   # Load secrets
   sops = {

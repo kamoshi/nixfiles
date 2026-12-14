@@ -1,6 +1,8 @@
 { lib, ... }:
 
 {
+  security.pki.certificateFiles = [ ../../ca-root.crt ];
+
   networking.firewall.interfaces = lib.genAttrs
     [ "mesh" "gensokyo" ]
     (_: {
@@ -46,4 +48,6 @@
       }
     '';
   };
+
+  systemd.services.caddy.after = [ "nscd.service" ];
 }

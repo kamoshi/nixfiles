@@ -2,8 +2,8 @@
   description = "System configurations";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-    rolling.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
+    rolling.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
 
     nix-darwin = {
       url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
@@ -32,6 +32,11 @@
 
     fukurou = {
       url = "github:/kamoshi/fukurou";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    archive-tarpit = {
+      url = "github:kamoshi/tarpit";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

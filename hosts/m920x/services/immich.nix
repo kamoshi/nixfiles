@@ -3,6 +3,18 @@ let
   photos = "/data/photo";
 in
 {
+  nixpkgs.overlays = [
+    (final: prev: {
+      pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+        (finalPython: prevPython: {
+          pillow-jxl-plugin = prevPython.pillow-jxl-plugin.overridePythonAttrs {
+            doCheck = false;
+          };
+        })
+      ];
+    })
+  ];
+
   my.dns.records = ''
     photos IN CNAME m920x.internal.
   '';

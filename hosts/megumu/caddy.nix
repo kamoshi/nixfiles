@@ -30,8 +30,17 @@
 
   my.dns.records = ''
     ca        IN AAAA fd01::2
+    cache     IN AAAA fd01::2
+    files     IN AAAA fd01::2
+    media     IN AAAA fd01::2
     paperless IN AAAA fd01::2
   '';
 
-  networking.hosts."fd01::2" = [ "paperless.internal" ];
+  networking.hosts."fd01::2" = [
+    "ca.internal"
+    "cache.internal"
+    "files.internal"
+    "media.internal"
+    "paperless.internal"
+  ];
 }

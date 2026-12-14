@@ -91,6 +91,7 @@ in
     arch = "x86_64-linux";
     modules = [
       sops-nix.nixosModules.sops
+      inputs.archive-tarpit.nixosModules.default
       ../hosts/megumu
     ];
     home = {

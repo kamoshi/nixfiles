@@ -3,6 +3,38 @@ let
   user = "kamov";
 in
 {
+  nix = {
+    optimise = {
+      automatic = true;
+      dates = [ "weekly" ];
+    };
+
+    gc = {
+      automatic = true;
+      dates = "daily";
+      options = "--delete-older-than 14d";
+    };
+
+    settings = {
+      auto-optimise-store = true;
+
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
+
+      substituters = [
+        "https://cache.nixos.org/"
+        "https://cache.internal/public"
+      ];
+
+      trusted-public-keys = [
+        "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+        "public:n5UH+BEYbbqsgK/CGAYJomrmaD/zYTJ8BstI7+QB7TI="
+      ];
+    };
+  };
+
   # List packages installed in system profile. To search by name, run:
   # $ nix-env -qaP | grep wget
   # environment.systemPackages = with pkgs; [
@@ -46,6 +78,7 @@ in
       "krita"
       "netnewswire"
       "steam"
+      "zoom"
       "nolight132/tap/sonora"
       "microsoft-teams"
       "vlc"
@@ -71,9 +104,6 @@ in
       "proton-pass"
     ];
   };
-
-  # Necessary for using flakes on this system.
-  nix.settings.experimental-features = "nix-command flakes";
 
   security.pam.services.sudo_local.touchIdAuth = true;
 

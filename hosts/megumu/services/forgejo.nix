@@ -14,7 +14,7 @@ in
      enable = true;
      group = "nginx";
      settings = {
-       DIFFICULTY = 6;
+       DIFFICULTY = 7;
        TARGET = "https://git.internal";
        BIND = sock;
        SERVE_ROBOTS_TXT = true;
