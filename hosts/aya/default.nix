@@ -4,17 +4,6 @@ let
 in
 {
   nix = {
-    optimise = {
-      automatic = true;
-      dates = [ "weekly" ];
-    };
-
-    gc = {
-      automatic = true;
-      dates = "daily";
-      options = "--delete-older-than 14d";
-    };
-
     settings = {
       auto-optimise-store = true;
 
