@@ -24,7 +24,7 @@ in
   services.caddy.virtualHosts."syncthing.momiji.internal".extraConfig = ''
     import tls_internal_ca
 
-    bind [fd00::4]
+    bind fd00::4
     reverse_proxy unix//run/syncthing/gui.sock {
       header_up Host [::1]:8384
     }
