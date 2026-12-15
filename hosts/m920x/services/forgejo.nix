@@ -35,6 +35,9 @@
       service = {
         DISABLE_REGISTRATION = true;
       };
+      actions = {
+        ENABLED = true;
+      };
     };
   };
 

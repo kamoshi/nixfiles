@@ -22,6 +22,7 @@
       ./services/paperless.nix
       ./services/syncthing.nix
       ./services/forgejo.nix
+      ./services/forgejo-runner.nix
       ./services/jellyfin.nix
       # ./services/laya.nix
 

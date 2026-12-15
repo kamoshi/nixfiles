@@ -30,11 +30,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    fukurou = {
-      url = "github:/kamoshi/fukurou";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     archive-tarpit = {
       url = "github:kamoshi/tarpit";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -49,6 +44,9 @@
     #   url = "github:NandhaKishorM/laya";
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
+
+    # should be cached
+    fukurou.url = "github:/kamoshi/fukurou";
   };
 
   outputs =

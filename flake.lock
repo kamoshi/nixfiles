@@ -22,16 +22,14 @@
     },
     "fukurou": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796648520,
-        "narHash": "sha256-WApivC3/ojHshpTzKJNRucBxW7hAYgXJJYj8ebumA14=",
+        "lastModified": 1797349376,
+        "narHash": "sha256-t2UVuIwTUitMiiNNSb3Tujtae8T+rAyAoUhywvvLjkg=",
         "owner": "kamoshi",
         "repo": "fukurou",
-        "rev": "23665b95a3ae30822b8acfd7addef0cd2cceb245",
+        "rev": "11e4a1f72098774348b359c85260e2f82d4cfa77",
         "type": "github"
       },
       "original": {
@@ -99,6 +97,22 @@
     },
     "nixpkgs": {
       "locked": {
+        "lastModified": 1796288735,
+        "narHash": "sha256-T8KUB70oTLD9fjeCP0yS2gNVD4FiVTParnFUtZy42oI=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "dd3cfcafd3168dacca0c76edcb40f60247041ade",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-26.11",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_2": {
+      "locked": {
         "lastModified": 1797243615,
         "narHash": "sha256-5iNoC53gzONtiKbsxHUvdIbzsE0UNRlivtGxvkfwNRM=",
         "rev": "58ac2f0e900fb9d4929b18f4e4c5864aeabeb978",
@@ -135,11 +149,11 @@
     },
     "rolling": {
       "locked": {
-        "lastModified": 1796840808,
-        "narHash": "sha256-/BtPGTioJrhfoKmAmXocXl74Wx/yhWGm0HCiJ/Fvmmk=",
-        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+        "lastModified": 1797189117,
+        "narHash": "sha256-zsKOzohNknKI3FfrbWAdSFvq2di/VyGUHtca4IMzQO8=",
+        "rev": "39b5f66b5e5b20ccd09f8bb68dfb44126068fe94",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1139489.a349d4b3ce42/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1142255.39b5f66b5e5b/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
@@ -153,7 +167,7 @@
         "home-manager": "home-manager",
         "nix-darwin": "nix-darwin",
         "nix-flatpak": "nix-flatpak",
-        "nixpkgs": "nixpkgs",
+        "nixpkgs": "nixpkgs_2",
         "plasma-manager": "plasma-manager",
         "rolling": "rolling",
         "sops-nix": "sops-nix",
