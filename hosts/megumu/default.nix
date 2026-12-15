@@ -78,6 +78,13 @@ in
     };
   };
 
+  system.autoUpgrade = {
+    enable = true;
+    dates = "Sat 15:00";
+    flake = "git+https://git.kamoshi.org/kamov/nixfiles.git#megumu";
+    allowReboot = true;
+  };
+
   # Use the GRUB 2 boot loader.
   boot.loader.grub.enable = true;
   # boot.loader.grub.efiSupport = true;

@@ -64,6 +64,13 @@
     };
   };
 
+  system.autoUpgrade = {
+    enable = true;
+    dates = "Sat 15:00";
+    flake = "git+https://git.kamoshi.org/kamov/nixfiles.git#m920x";
+    allowReboot = true;
+  };
+
   sops = {
     age.keyFile = "/var/lib/sops-nix/key.txt";
     defaultSopsFile = ./sops.yaml;
