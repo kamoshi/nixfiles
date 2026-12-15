@@ -16,13 +16,6 @@ jobs:
           token: ${{ forgejo.token }}
           persist-credentials: true
 
-      - name: Debug git auth
-        run: |
-          echo "server_url: ${{ forgejo.server_url }}"
-          git remote -v
-          git config --show-origin --get-regexp 'extraheader|credential|insteadof' \
-            | sed -E 's/(basic ).*/\1<redacted>/I' || true
-
       - name: Update flake inputs
         run: nix flake update
 
