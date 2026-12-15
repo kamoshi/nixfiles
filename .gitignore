@@ -1,5 +1,8 @@
 *
 
+!.forgejo
+!.forgejo/**
+
 !/.gitignore
 !/.sops.yaml
 !/.stignore
