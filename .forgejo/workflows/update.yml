@@ -10,9 +10,11 @@ jobs:
     runs-on: nix
     steps:
       - name: Check out repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
+          token: ${{ forgejo.token }}
+          persist-credentials: true
 
       - name: Debug git auth
         run: |
