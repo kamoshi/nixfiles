@@ -23,6 +23,8 @@ in
     ./backup.nix
     ./automation.nix
 
+    ./services/harmonia.nix
+
     # api
     ./services/fukurou.nix
 

@@ -12,6 +12,7 @@
       ./network.nix
       ./dns.nix
       ./caddy.nix
+      ./proxy.nix
 
       ./services/harmonia.nix
       ./services/attic.nix
@@ -52,11 +53,13 @@
       substituters = [
         "https://cache.nixos.org/"
         "https://cache.internal/public"
+        "https://cache.megumu.internal"
       ];
 
       trusted-public-keys = [
         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
         "public:n5UH+BEYbbqsgK/CGAYJomrmaD/zYTJ8BstI7+QB7TI="
+        "cache.megumu.internal:Uuz2t8pQY7AUeYqU7aeBrrkg/Vw+FHBUXmIZASyULN4="
       ];
     };
   };

@@ -42,12 +42,14 @@
         "https://cache.nixos.org/"
         "https://cache.internal/public"
         "https://cache.m920x.internal"
+        "https://cache.megumu.internal"
       ];
 
       trusted-public-keys = [
         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
         "public:n5UH+BEYbbqsgK/CGAYJomrmaD/zYTJ8BstI7+QB7TI="
         "cache.m920x.internal:lOwn2uSR4IjZoqwi6InnuqoyoGNlMXXuRZ9c9k3Ect0="
+        "cache.megumu.internal:Uuz2t8pQY7AUeYqU7aeBrrkg/Vw+FHBUXmIZASyULN4="
       ];
     };
   };

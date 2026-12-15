@@ -47,12 +47,12 @@ in {
         @       IN NS m920x.internal.
         m920x   IN AAAA fd00::1
         momiji  IN AAAA fd00::4
-        megumu  IN AAAA fd01::1
+        megumu  IN AAAA fd00::1
 
         ; Preserve the previous Unbound redirect behavior for other names
         ; beneath these host zones.
         *.momiji IN AAAA fd00::4
-        *.megumu IN AAAA fd01::1
+        *.megumu IN AAAA fd00::1
 
         ${config.my.dns.records}
       '';

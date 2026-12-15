@@ -12,6 +12,7 @@ in
 
       settings = {
         bind = "[::1]:5000";
+        priority = 10;
       };
     };
   };
