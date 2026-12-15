@@ -27,7 +27,6 @@
       # ./services/laya.nix
 
       ./services/fukurou.nix
-      # ./services/suzume.nix
       # ./services/filebrowser
     ];
 

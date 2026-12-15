@@ -1,25 +1,5 @@
 {
   "nodes": {
-    "archive-tarpit": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797174510,
-        "narHash": "sha256-OC2krF3tYAp1gD3cx+ORuobwF6wsADNFPGmCrfuKvY8=",
-        "owner": "kamoshi",
-        "repo": "tarpit",
-        "rev": "354fc48c6a8ca3d82f849d0cd3df082f47ae293d",
-        "type": "github"
-      },
-      "original": {
-        "owner": "kamoshi",
-        "repo": "tarpit",
-        "type": "github"
-      }
-    },
     "fukurou": {
       "inputs": {
         "nixpkgs": "nixpkgs"
@@ -162,7 +142,6 @@
     },
     "root": {
       "inputs": {
-        "archive-tarpit": "archive-tarpit",
         "fukurou": "fukurou",
         "home-manager": "home-manager",
         "nix-darwin": "nix-darwin",
@@ -170,8 +149,7 @@
         "nixpkgs": "nixpkgs_2",
         "plasma-manager": "plasma-manager",
         "rolling": "rolling",
-        "sops-nix": "sops-nix",
-        "suzume": "suzume"
+        "sops-nix": "sops-nix"
       }
     },
     "sops-nix": {
@@ -191,26 +169,6 @@
       "original": {
         "owner": "Mic92",
         "repo": "sops-nix",
-        "type": "github"
-      }
-    },
-    "suzume": {
-      "inputs": {
-        "nixpkgs": [
-          "rolling"
-        ]
-      },
-      "locked": {
-        "lastModified": 1794520286,
-        "narHash": "sha256-0ESrRRjT13XV9TUrY8uNRgiQpli6xf69deTnEBP69HU=",
-        "owner": "kamoshi",
-        "repo": "suzume",
-        "rev": "432303c207319544a8098471968c804b3d53ce1a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "kamoshi",
-        "repo": "suzume",
         "type": "github"
       }
     }

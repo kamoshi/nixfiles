@@ -30,16 +30,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    archive-tarpit = {
-      url = "github:kamoshi/tarpit";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    suzume = {
-      url = "github:/kamoshi/suzume";
-      inputs.nixpkgs.follows = "rolling";
-    };
-
     # laya = {
     #   url = "github:NandhaKishorM/laya";
     #   inputs.nixpkgs.follows = "nixpkgs";

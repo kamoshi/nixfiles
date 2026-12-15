@@ -36,7 +36,6 @@ in
     ./services/miniflux.nix
     ./services/navidrome.nix
     ./services/syncthing.nix
-    ./services/tarpit.nix
 
     # ./services/xray.nix
 

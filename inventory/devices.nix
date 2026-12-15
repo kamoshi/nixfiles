@@ -5,7 +5,6 @@
 let
   inherit (inputs)
     fukurou
-    suzume
     sops-nix
     ;
 in
@@ -63,7 +62,6 @@ in
     modules = [
       inputs.sops-nix.nixosModules.sops
       fukurou.nixosModules.default
-      suzume.nixosModules.default
       # inputs.laya.nixosModules.default
       ../hosts/m920x
     ];
@@ -91,7 +89,6 @@ in
     arch = "x86_64-linux";
     modules = [
       sops-nix.nixosModules.sops
-      inputs.archive-tarpit.nixosModules.default
       ../hosts/megumu
     ];
     home = {
