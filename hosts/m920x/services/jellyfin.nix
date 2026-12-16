@@ -1,10 +1,13 @@
-{ ... }:
+{ pkgs, ... }:
 {
   my.dns.records = ''
     media IN CNAME m920x.internal.
   '';
 
-  users.users.jellyfin.extraGroups = [ "render" "video" ];
+  environment.etc."jellyfin-fonts".source =
+    "${pkgs.noto-fonts-cjk-sans}/share/fonts/opentype/noto-cjk";
+
+  users.users.jellyfin.extraGroups = [ "render" "video" "transmission" ];
 
   services.jellyfin = {
     enable = true;
@@ -26,7 +29,7 @@
     enable = true;
 
     virtualHosts."media.internal".extraConfig = ''
-      bind [fd00::1] [fd01::2]
+      bind fd00::1 fd01::2
       tls internal
       reverse_proxy 127.0.0.1:8096
     '';
