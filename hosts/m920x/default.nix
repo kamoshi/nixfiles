@@ -24,6 +24,7 @@
       ./services/forgejo.nix
       ./services/forgejo-runner.nix
       ./services/jellyfin.nix
+      ./services/transmission.nix
       # ./services/laya.nix
 
       ./services/fukurou.nix

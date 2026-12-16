@@ -35,6 +35,7 @@
     files       IN AAAA fd01::2
     media       IN AAAA fd01::2
     paperless   IN AAAA fd01::2
+    torrents    IN AAAA fd01::2
   '';
 
   networking.hosts."fd01::2" = [
@@ -44,5 +45,6 @@
     "files.internal"
     "media.internal"
     "paperless.internal"
+    "torrents.internal"
   ];
 }
