@@ -28,6 +28,7 @@
       # ./services/laya.nix
 
       ./services/fukurou.nix
+      ./services/beszel.nix
       # ./services/filebrowser
     ];
 

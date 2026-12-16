@@ -12,6 +12,7 @@
     ./postgres.nix
     ./caddy.nix
     ./services/syncthing.nix
+    ./services/beszel.nix
 
     ./programs/firefox.nix
     ./programs/kdeconnect.nix

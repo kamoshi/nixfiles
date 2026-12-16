@@ -24,6 +24,7 @@ in
     ./automation.nix
 
     ./services/harmonia.nix
+    ./services/beszel.nix
 
     # api
     ./services/fukurou.nix
