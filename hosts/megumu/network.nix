@@ -8,6 +8,8 @@
     restartUnits = [ "systemd-networkd.service" ];
   };
 
+  boot.kernel.sysctl."net.ipv6.conf.all.forwarding" = 1;
+
   networking = {
     hostName = "megumu";
     nftables.enable = true;
