@@ -29,6 +29,7 @@
   };
 
   my.dns.records = ''
+    beszel      IN AAAA fd01::2
     ca          IN AAAA fd01::2
     cache       IN AAAA fd01::2
     cache.m920x IN AAAA fd01::2
@@ -39,6 +40,7 @@
   '';
 
   networking.hosts."fd01::2" = [
+    "beszel.internal"
     "ca.internal"
     "cache.internal"
     "cache.m920x.internal"
