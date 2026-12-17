@@ -44,6 +44,11 @@ in {
 
         @       IN NS megumu.internal.
         megumu  IN AAAA fd01::1
+        momiji  IN AAAA fd01::2
+
+        ; redirect
+        *.momiji IN AAAA fd01::2
+
         ${config.my.dns.records}
       '';
     };
