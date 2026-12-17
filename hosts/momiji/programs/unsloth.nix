@@ -1,5 +1,7 @@
-{ pkgs, ... }:
+{ pkgs, config, ... }:
 let
+  caBundle = config.security.pki.caBundle;
+
   unsloth = pkgs.unsloth-desktop.override {
     buildFHSEnv =
       args:
@@ -13,11 +15,19 @@ let
 
             # WebKit needs glib-networking's GIO module for HTTPS requests.
             export GIO_EXTRA_MODULES="/usr/lib/gio/modules''${GIO_EXTRA_MODULES:+:$GIO_EXTRA_MODULES}"
+
+            # NixOS system CA bundle, including internal CAs.
+            export SSL_CERT_FILE="${caBundle}"
+            export REQUESTS_CA_BUNDLE="${caBundle}"
+            export CURL_CA_BUNDLE="${caBundle}"
+
+            # Enable native TLS trust for Unsloth Studio.
+            export UNSLOTH_STUDIO_NATIVE_TLS=1
           '';
         }
       );
   };
 in
 {
-  home.packages = [ unsloth ];
+  environment.systemPackages = [ unsloth ];
 }

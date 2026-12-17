@@ -38,7 +38,6 @@ in
     ./backup.nix
     ./flatpak.nix
     ./plasma.nix
-    ./unsloth.nix
 
     ../../../../home/git.nix
     ../../../../home/bash.nix

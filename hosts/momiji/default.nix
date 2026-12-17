@@ -18,6 +18,7 @@
     ./programs/firefox.nix
     ./programs/kdeconnect.nix
     ./programs/steam.nix
+    ./programs/unsloth.nix
   ];
 
   nix = {

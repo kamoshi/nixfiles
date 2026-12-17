@@ -3,6 +3,8 @@
   # Trust the CA that serves ca.internal and issues the internal certificates.
   environment.etc."caddy/ca-root.crt".source = ../../ca-root.crt;
 
+  security.pki.certificateFiles = [ ../../ca-root.crt ];
+
   networking.firewall.interfaces.mesh.allowedTCPPorts = [
     80
     443
