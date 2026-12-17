@@ -41,7 +41,7 @@
       wireguardPeers = [
         {
           PublicKey = "y3aDNpKwVEq6+nXd7mmybZjuPIsOhhAMXxwb91w6mx0=";
-          AllowedIPs = [ "fd00::1/128" ];
+          AllowedIPs = [ "fd00::/64" ];
           Endpoint = "192.168.0.100:51820";
           PersistentKeepalive = 25;
         }

@@ -73,6 +73,7 @@ in
       "vlc"
       "chatgpt"
       "codex"
+      "unsloth"
       "oracle-jdk"
 
       # Tools

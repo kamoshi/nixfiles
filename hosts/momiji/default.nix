@@ -13,6 +13,7 @@
     ./caddy.nix
     ./services/syncthing.nix
     ./services/beszel.nix
+    ./services/llama-cpp.nix
 
     ./programs/firefox.nix
     ./programs/kdeconnect.nix
@@ -41,6 +42,7 @@
 
       substituters = [
         "https://cache.nixos.org/"
+        "https://cache.nixos-cuda.org"
         "https://cache.internal/public"
         "https://cache.m920x.internal"
         "https://cache.megumu.internal"
@@ -48,6 +50,7 @@
 
       trusted-public-keys = [
         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+        "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
         "public:n5UH+BEYbbqsgK/CGAYJomrmaD/zYTJ8BstI7+QB7TI="
         "cache.m920x.internal:lOwn2uSR4IjZoqwi6InnuqoyoGNlMXXuRZ9c9k3Ect0="
         "cache.megumu.internal:Uuz2t8pQY7AUeYqU7aeBrrkg/Vw+FHBUXmIZASyULN4="
@@ -255,5 +258,4 @@
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
   system.stateVersion = "26.05"; # Did you read the comment?
-
 }

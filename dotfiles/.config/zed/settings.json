@@ -120,6 +120,10 @@
     },
   ],
   "language_models": {
+    "llama.cpp": {
+      "api_url": "https://ai.momiji.internal",
+      "auto_discover": true
+    },
     "openai_compatible": {
       "Hetzner": {
         "api_url": "https://inference.hetzner.com/api/v1",
@@ -157,9 +161,9 @@
 
   "agent": {
     "default_model": {
-      "provider": "Hetzner",
-      "model": "Qwen3.8-27B",
-      "enable_thinking": false,
+      "provider": "llama.cpp",
+      "model": "Qwen4-35B-A3B-UD-IQ2_XXS",
+      "enable_thinking": true,
     },
     "favorite_models": [],
     "model_parameters": [],

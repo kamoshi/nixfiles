@@ -1,5 +1,7 @@
 { config, vpn, ... }:
 {
+  boot.kernel.sysctl."net.ipv6.conf.all.forwarding" = 1;
+
   sops.secrets = {
     wifi = {
       owner = "root";
@@ -117,6 +119,7 @@
       "60-mesh" = {
         matchConfig.Name = "mesh";
         linkConfig.RequiredForOnline = "no";
+        networkConfig.IPv6Forwarding = true;
         domains = [ "~internal" ];
         address = [ "fd00::1/64" ];
         dns = [ "fd00::1" ];
