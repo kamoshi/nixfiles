@@ -108,6 +108,13 @@ in {
           (mkFilter "pro")
           (mkFilter "tif")
           (mkFilter "nsfw")
+
+          {
+            name = "filter";
+            zonefile = "${../../modules/dns/filter.rpz}";
+            rpz-log = true;
+            rpz-log-name = "filter";
+          }
         ];
       };
     };

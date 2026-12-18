@@ -162,7 +162,7 @@
   "agent": {
     "default_model": {
       "provider": "llama.cpp",
-      "model": "Qwen4-35B-A3B-UD-IQ2_XXS",
+      "model": "Qwen4-35B-A3B-UD-IQ3_XXS",
       "enable_thinking": true,
     },
     "favorite_models": [],

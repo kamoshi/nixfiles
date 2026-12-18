@@ -3,6 +3,9 @@
 !.forgejo
 !.forgejo/**
 
+!modules/
+!modules/**
+
 !/.gitignore
 !/.sops.yaml
 !/.stignore

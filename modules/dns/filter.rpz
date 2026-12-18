@@ -1,0 +1,21 @@
+$ORIGIN filter.
+$TTL 60
+
+@ IN SOA localhost. root.localhost. (
+    2026121901
+    3600
+    600
+    86400
+    60
+)
+
+@ IN NS localhost.
+
+x.com CNAME .
+*.x.com CNAME .
+
+twitter.com CNAME .
+*.twitter.com CNAME .
+
+t.co CNAME .
+*.t.co CNAME .
