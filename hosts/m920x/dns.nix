@@ -1,14 +1,6 @@
 { config, lib, ... }:
 let
   portNSD = 5354;
-
-  mkFilter = name: {
-    inherit name;
-    url = "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/rpz/${name}.txt";
-    zonefile = "${config.services.unbound.stateDir}/${name}.rpz";
-    rpz-log = true;
-    rpz-log-name = name;
-  };
 in {
   options = {
     my.dns.records = lib.mkOption {
@@ -58,65 +50,11 @@ in {
       '';
     };
 
-    services.unbound = {
+    my.dns = {
       enable = true;
-
-      settings = {
-        server = {
-          port = 53;
-          do-ip4 = true;
-          do-ip6 = true;
-
-          interface = [
-            "127.0.0.1"
-            "::1"
-            "fd00::1"
-          ];
-
-          # "respip" is required for RPZ to function
-          module-config = ''"respip validator iterator"'';
-
-          # Allow DNS requests from the mesh network
-          access-control = [
-            # mesh
-            "fd00::/64 allow"
-            # localhost
-            "127.0.0.0/8 allow"
-            "::1 allow"
-          ];
-
-          # DNSSEC validation
-          qname-minimisation = true;
-
-          # NSD serves this private zone without DNSSEC signatures.
-          domain-insecure = [ "internal." ];
-
-          # The internal stub is served by NSD on localhost.
-          do-not-query-localhost = false;
-        };
-
-        stub-zone = [
-          {
-            name = "internal.";
-            stub-addr = [
-              "::1@${toString portNSD}"
-            ];
-          }
-        ];
-
-        rpz = [
-          (mkFilter "pro")
-          (mkFilter "tif")
-          (mkFilter "nsfw")
-
-          {
-            name = "filter";
-            zonefile = "${../../modules/dns/filter.rpz}";
-            rpz-log = true;
-            rpz-log-name = "filter";
-          }
-        ];
-      };
+      net.interface = "fd00::1";
+      net.access-control = "fd00::/64 allow";
+      nsd.port = portNSD;
     };
   };
 }

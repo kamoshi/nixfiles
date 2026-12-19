@@ -24,3 +24,7 @@ reddit.com          CNAME .
 *.reddit.com        CNAME .
 redd.it             CNAME .
 *.redd.it           CNAME .
+
+; wykop
+wykop.pl            CNAME .
+*.wykop.pl          CNAME .

@@ -62,6 +62,7 @@ in
     modules = [
       inputs.sops-nix.nixosModules.sops
       fukurou.nixosModules.default
+      ../modules
       # inputs.laya.nixosModules.default
       ../hosts/m920x
     ];
@@ -89,6 +90,7 @@ in
     arch = "x86_64-linux";
     modules = [
       sops-nix.nixosModules.sops
+      ../modules
       ../hosts/megumu
     ];
     home = {

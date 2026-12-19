@@ -1,14 +1,6 @@
 { config, lib, ... }:
 let
   portNSD = 5354;
-
-  mkFilter = name: {
-    inherit name;
-    url = "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/rpz/${name}.txt";
-    zonefile = "${config.services.unbound.stateDir}/${name}.rpz";
-    rpz-log = true;
-    rpz-log-name = name;
-  };
 in {
   options.my.dns.records = lib.mkOption {
     type = lib.types.lines;
@@ -53,75 +45,11 @@ in {
       '';
     };
 
-    services.unbound = {
+    my.dns = {
       enable = true;
-      enableRootTrustAnchor = true;
-
-      settings = {
-        server = {
-          port = 53;
-
-          do-ip4 = true;
-          do-ip6 = true;
-
-          interface = [
-            "127.0.0.1"
-            "::1"
-            "fd01::1"
-          ];
-
-          access-control = [
-            "127.0.0.0/8 allow"
-            "::1 allow"
-            "fd01::/64 allow"
-          ];
-
-          module-config = ''"respip validator iterator"'';
-
-          # NSD serves this private zone without DNSSEC signatures.
-          domain-insecure = [ "internal." ];
-
-          # The internal stub is served by NSD on localhost.
-          do-not-query-localhost = false;
-
-          # Hide identity and version for security
-          hide-identity = true;
-          hide-version = true;
-
-          # Hardening options
-          harden-glue = true;
-          harden-dnssec-stripped = true;
-          harden-below-nxdomain = true;
-          qname-minimisation = true;
-
-          # Performance and cache options
-          prefetch = true;
-          prefetch-key = true;
-          serve-expired = true;
-        };
-
-        stub-zone = [
-          {
-            name = "internal.";
-            stub-addr = [
-              "::1@${toString portNSD}"
-            ];
-          }
-        ];
-
-        rpz = [
-          (mkFilter "pro")
-          (mkFilter "tif")
-          (mkFilter "nsfw")
-
-          {
-            name = "filter";
-            zonefile = "${../../modules/dns/filter.rpz}";
-            rpz-log = true;
-            rpz-log-name = "filter";
-          }
-        ];
-      };
+      net.interface = "fd01::1";
+      net.access-control = "fd01::/64 allow";
+      nsd.port = portNSD;
     };
   };
 }
