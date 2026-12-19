@@ -14,6 +14,19 @@ in
   options.my.dns = {
     enable = lib.mkEnableOption "Unbound resolver with RPZ filtering";
 
+    host = lib.mkOption {
+      type = lib.types.str;
+      default = config.networking.hostName;
+      description = "Name of this nameserver inside the internal zone (without the zone suffix).";
+    };
+
+    records = lib.mkOption {
+      type = lib.types.lines;
+      default = "";
+      example = "grafana IN AAAA fd00::30";
+      description = "Resource records appended to the internal zone, in zone-file syntax. Multiple modules can each contribute lines.";
+    };
+
     nsd.port = lib.mkOption {
       type = lib.types.port;
       default = 5300;
@@ -40,6 +53,33 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+
+    services.nsd = {
+      enable = true;
+      port = cfg.nsd.port;
+
+      interfaces = [
+        "::1"
+      ];
+
+      zones."internal".data = ''
+        $ORIGIN internal.
+        $TTL 3600
+
+        @ IN SOA ${cfg.host}.internal. hostmaster.internal. (
+          1       ; serial
+          3600    ; refresh
+          900     ; retry
+          604800  ; expire
+          3600    ; minimum
+        )
+
+        @           IN NS   ${cfg.host}.internal.
+        ${cfg.host} IN AAAA ${cfg.net.interface}
+        ${cfg.records}
+      '';
+    };
+
     services.unbound = {
       enable = true;
       enableRootTrustAnchor = true;
