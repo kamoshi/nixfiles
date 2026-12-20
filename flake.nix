@@ -37,6 +37,9 @@
 
     # should be cached
     fukurou.url = "github:/kamoshi/fukurou";
+
+    # should be cached
+    shirasagi.url = "github:/kamoshi/shirasagi";
   };
 
   outputs =

@@ -27,9 +27,11 @@
       ./services/transmission.nix
       # ./services/laya.nix
 
-      ./services/fukurou.nix
       ./services/beszel.nix
       # ./services/filebrowser
+
+      ./services/fukurou.nix
+      ./services/shirasagi.nix
     ];
 
   nix = {

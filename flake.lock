@@ -104,6 +104,22 @@
         "url": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst"
       }
     },
+    "nixpkgs_3": {
+      "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "plasma-manager": {
       "inputs": {
         "home-manager": [
@@ -149,7 +165,26 @@
         "nixpkgs": "nixpkgs_2",
         "plasma-manager": "plasma-manager",
         "rolling": "rolling",
+        "shirasagi": "shirasagi",
         "sops-nix": "sops-nix"
+      }
+    },
+    "shirasagi": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_3"
+      },
+      "locked": {
+        "lastModified": 1797726176,
+        "narHash": "sha256-wEcpmVSj97ZhOedEjqa7YWVUnygHPqDkAjQhwnTEyEI=",
+        "owner": "kamoshi",
+        "repo": "shirasagi",
+        "rev": "ce118304313ac2a596800f9655d2edebb78bb9bd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kamoshi",
+        "repo": "shirasagi",
+        "type": "github"
       }
     },
     "sops-nix": {

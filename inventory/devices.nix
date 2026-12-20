@@ -5,6 +5,7 @@
 let
   inherit (inputs)
     fukurou
+    shirasagi
     sops-nix
     ;
 in
@@ -62,6 +63,7 @@ in
     modules = [
       inputs.sops-nix.nixosModules.sops
       fukurou.nixosModules.default
+      shirasagi.nixosModules.default
       ../modules
       # inputs.laya.nixosModules.default
       ../hosts/m920x
