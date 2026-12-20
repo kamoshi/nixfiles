@@ -46,6 +46,12 @@
     },
   },
   "lsp": {
+    "roslyn": {
+      "binary": {
+        "path": "roslyn-language-server",
+        "arguments": ["--stdio"]
+      }
+    },
     "biome": {
       "settings": {
         "config_path": "<path>/biome.json",

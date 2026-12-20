@@ -211,13 +211,16 @@
     wget
     parallel-full
 
-
     # Rust
     rust-analyzer
     rustc
     cargo
     cargo-outdated
     clippy
+
+    # C#
+    dotnetCorePackages.sdk_11_0
+    roslyn-ls
 
     # Java
     jdt-language-server

@@ -1,4 +1,4 @@
-{ self, device, ... }:
+{ self, pkgs, device, ... }:
 let
   user = "kamov";
 in
@@ -42,6 +42,12 @@ in
 
   users.users.${user}.home = "/Users/${user}";
 
+  environment.systemPackages = with pkgs; [
+    # C#
+    dotnetCorePackages.sdk_11_0
+    roslyn-ls
+  ];
+
   homebrew = {
     enable = true;
     onActivation.cleanup = "uninstall";
@@ -50,7 +56,6 @@ in
     taps = [ ];
     brews = [
       "dosbox-x"
-      "dotnet"
       "gh"
       "gpg"
       "maven"
