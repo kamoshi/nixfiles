@@ -42,12 +42,6 @@ in
 
   users.users.${user}.home = "/Users/${user}";
 
-  environment.systemPackages = with pkgs; [
-    # C#
-    dotnetCorePackages.sdk_11_0
-    roslyn-ls
-  ];
-
   homebrew = {
     enable = true;
     onActivation.cleanup = "uninstall";
@@ -97,6 +91,9 @@ in
       # Proton
       "proton-mail"
       "proton-pass"
+
+      # C#
+      "linqpad"
     ];
   };
 

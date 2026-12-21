@@ -19,7 +19,7 @@ in
       rpc-whitelist-enabled = true;
       rpc-host-whitelist = "torrents.internal";
       rpc-host-whitelist-enabled = true;
-      upload-limit = 50;
+      upload-limit = 100;
       upload-limit-enabled = true;
     };
   };

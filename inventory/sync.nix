@@ -75,4 +75,14 @@
       m920x = "/data/paperless/consume";
     };
   };
+
+  books = {
+    id = "books";
+    label = "Books";
+    path = {
+      aya = "~/Desktop/Books";
+      momiji = "~/Desktop/Books";
+      m920x = "/data/kavita/books";
+    };
+  };
 }

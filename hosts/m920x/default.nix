@@ -28,6 +28,7 @@
       # ./services/laya.nix
 
       ./services/beszel.nix
+      ./services/kavita.nix
       # ./services/filebrowser
 
       ./services/fukurou.nix

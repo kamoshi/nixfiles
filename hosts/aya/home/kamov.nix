@@ -8,6 +8,8 @@
     ../../../home/fish
     ../../../home/nvim.nix
     ../../../home/syncthing.nix
+
+    ./dotnet.nix
   ];
 
   # This value determines the Home Manager release that your configuration is
