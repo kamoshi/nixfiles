@@ -1,6 +1,6 @@
 { ... }:
 let
-  photos = "/data/photo";
+  data = "/data/photo";
 in
 {
   nixpkgs.overlays = [
@@ -50,8 +50,8 @@ in
   };
 
   systemd.tmpfiles.rules = [
-    "d ${photos} 2750 kamov immich -"
-    "z ${photos} 2750 kamov immich -"
+    "d ${data} 2750 kamov immich -"
+    "z ${data} 2750 kamov immich -"
   ];
 
   systemd.services = {
@@ -62,7 +62,7 @@ in
       after = [ "data.mount" ];
 
       serviceConfig = {
-        BindReadOnlyPaths = [ photos ];
+        BindReadOnlyPaths = [ data ];
         ProtectSystem = "strict";
         ProtectProc = "invisible";
         RemoveIPC = true;

@@ -37,7 +37,7 @@
     media       IN AAAA fd01::2
     paperless   IN AAAA fd01::2
     torrents    IN AAAA fd01::2
-    kavita      IN AAAA fd01::2
+    books       IN AAAA fd01::2
   '';
 
   networking.hosts."fd01::2" = [
@@ -49,6 +49,6 @@
     "media.internal"
     "paperless.internal"
     "torrents.internal"
-    "kavita.internal"
+    "books.internal"
   ];
 }

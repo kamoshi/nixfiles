@@ -1,6 +1,7 @@
-{ ... }:
+{ rolling, ... }:
 let
   music = "/data/music";
+  package = rolling.navidrome;
 in
 {
   my.dns.records = ''
@@ -9,6 +10,8 @@ in
 
   services.navidrome = {
     enable = true;
+    inherit package;
+
     settings = {
       ShareURL = "https://music.kamoshi.org";
       Address = "unix:/server.socket";

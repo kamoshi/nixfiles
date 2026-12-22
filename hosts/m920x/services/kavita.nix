@@ -1,6 +1,7 @@
-{ config, ... }:
+{ config, rolling, ... }:
 let
-  books = "/data/kavita";
+  data = "/data/kavita";
+  package = rolling.kavita;
 in
 {
   sops.secrets."kavita/token" = {
@@ -12,6 +13,7 @@ in
   services.kavita = {
     enable = true;
     credentials.token_key = config.sops.secrets."kavita/token".path;
+    inherit package;
 
     settings = {
       Port = 5555;
@@ -20,10 +22,10 @@ in
   };
 
   systemd.tmpfiles.rules = [
-    "d ${books} 2770 kavita users -"
-    "z ${books} 2770 kavita users -"
-    "d ${books}/books 2770 kavita users -"
-    "z ${books}/books 2770 kavita users -"
+    "d ${data} 2770 kavita users -"
+    "z ${data} 2770 kavita users -"
+    "d ${data}/books 2770 kavita users -"
+    "z ${data}/books 2770 kavita users -"
   ];
 
   my.dns.records = ''
