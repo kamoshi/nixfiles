@@ -10,8 +10,10 @@
 
   services.beszel.agent = {
     enable = true;
-    smartmon.enable = true;
     openFirewall = false;
+
+    # unnecessary on QEMU
+    smartmon.enable = false;
 
     environment = {
       HUB_URL = "https://beszel.internal";
@@ -22,11 +24,13 @@
     };
   };
 
-  systemd.services.beszel-agent.serviceConfig.StateDirectory = "beszel-agent";
+  systemd.services.beszel-agent.serviceConfig = {
+    StateDirectory = "beszel-agent";
+    IPAddressDeny = "any";
+    IPAddressAllow = [ "fd01::2/128" ];
+  };
 
-  networking.firewall.interfaces.gensokyo.allowedTCPPorts = [ 45876 ];
-
-  my.dns.records = ''
-    beszel IN AAAA fd01::2
+  networking.firewall.extraInputRules = ''
+    iifname "gensokyo" ip6 saddr fd01::2 tcp dport 45876 accept
   '';
 }

@@ -1,6 +1,6 @@
 { ... }:
 let
-  sock = "/run/anubis/anubis-forgejo/anubis.sock";
+  port = 8923;
 in
 {
   networking.hosts."fd01::2" = [ "git.internal" ];
@@ -10,34 +10,29 @@ in
   '';
 
   services.anubis.instances = {
-   forgejo = {
-     enable = true;
-     group = "nginx";
-     settings = {
-       DIFFICULTY = 6;
-       TARGET = "https://git.internal";
-       BIND = sock;
-       SERVE_ROBOTS_TXT = true;
-     };
-   };
- };
+    forgejo = {
+      enable = true;
+      settings = {
+        DIFFICULTY = 6;
+        TARGET = "https://git.internal";
+        BIND = "[::1]:${toString port}";
+        BIND_NETWORK = "tcp";
+        SERVE_ROBOTS_TXT = true;
+      };
+    };
+  };
 
   services.nginx.virtualHosts."git.kamoshi.org" = {
     enableACME = true;
     forceSSL = true;
 
     locations."/" = {
-      proxyPass = "http://unix:${sock}";
+      proxyPass = "http://[::1]:${toString port}";
 
       # Prevent NixOS from adding its own proxy_set_header directives.
       recommendedProxySettings = false;
 
       extraConfig = ''
-        proxy_ssl_trusted_certificate /etc/caddy/ca-root.crt;
-        proxy_ssl_verify on;
-        proxy_ssl_server_name on;
-        proxy_ssl_name git.internal;
-
         proxy_set_header Host git.internal;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;

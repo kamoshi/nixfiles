@@ -59,26 +59,7 @@
         system ? "type" && system.type == type;
 
       devices = import ./inventory/devices.nix { inherit inputs Type; };
-      endpoints = import ./inventory/endpoints.nix;
       syncFolders = import ./inventory/sync.nix;
-
-      resolveBind =
-        device: bind:
-        if bind == "vpn" then
-          device.vpn.ip
-        else if bind == "loopback" then
-          "127.0.0.1"
-        else
-          bind;
-
-      resolveEndpoint = device: endpoint: endpoint // { bind = resolveBind device endpoint.bind; };
-
-      endpointsFor =
-        _key:
-        lib.pipe endpoints [
-          # Proxies may need endpoints for services hosted on another device.
-          (lib.mapAttrs (_: endpoint: resolveEndpoint devices.${endpoint.host} endpoint))
-        ];
 
       syncPath = entry: if lib.isAttrs entry then entry.path else entry;
       syncFor =
@@ -110,7 +91,6 @@
             device
             ;
           inventory = {
-            endpoints = endpointsFor key;
             sync = syncFor key;
           };
         };

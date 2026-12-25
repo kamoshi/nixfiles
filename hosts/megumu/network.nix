@@ -18,12 +18,6 @@
       allowedUDPPorts = [ 42069 ];
     };
 
-    nat = {
-      enable = true;
-      externalInterface = "enp1s0";
-      internalInterfaces = [ "gensokyo" ];
-    };
-
     useNetworkd = true;
     useDHCP = false;
     dhcpcd.enable = false;

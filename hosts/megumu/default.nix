@@ -20,29 +20,14 @@ in
     ./caddy.nix
     ./nginx.nix
 
-    ./backup.nix
-    ./automation.nix
-
-    ./services/harmonia.nix
     ./services/beszel.nix
 
-    # api
-    ./services/fukurou.nix
-
     # services @ internal
-    # ./services/calibre.nix
-    # ./services/kanidm.nix
     ./services/immich.nix
     ./services/forgejo.nix
     ./services/miniflux.nix
     ./services/navidrome.nix
     ./services/syncthing.nix
-
-    # ./services/xray.nix
-
-    # services
-    # ./services/glance.nix
-    # ./services/woodpecker.nix
   ];
 
   nix = {
@@ -149,7 +134,6 @@ in
     firewall = {
       enable = true;
       allowedTCPPorts = [
-        22
         ssh
       ];
     };
@@ -169,10 +153,16 @@ in
   };
 
   services = {
-    endlessh = {
+    fstrim = {
       enable = true;
-      port = 22;
     };
+
+    btrfs.autoScrub = {
+      enable = true;
+      interval = "weekly";
+      fileSystems = [ "/" ];
+    };
+
     openssh = {
       enable = true;
       ports = [ ssh ];
@@ -190,31 +180,10 @@ in
     };
   };
 
-  services.fail2ban = {
-    enable = true;
-
-    ignoreIP = [
-      # Wireguard IPs
-      "fd01::/64"
-      # Loopback addresses
-      "127.0.0.0/8"
-    ];
-
-    maxretry = 5;
-
-    bantime-increment = {
-      enable = true;
-      rndtime = "5m"; # Use 5 minute jitter to avoid unban evasion
+  services.journald.settings = {
+    Journal = {
+      SystemMaxUse = "500M";
     };
-
-    jails.DEFAULT.settings = {
-      findtime = "4h";
-      bantime = "10m";
-    };
-  };
-
-  services.journald.settings.Journal = {
-    SystemMaxUse = "500M";
   };
 
   # This option defines the first version of NixOS you have installed on this particular machine,

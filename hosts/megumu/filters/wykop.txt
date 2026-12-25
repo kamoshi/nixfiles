@@ -1,2 +1,0 @@
-wykop.pl
-*.wykop.pl

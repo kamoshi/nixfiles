@@ -1,4 +1,4 @@
-{ self, pkgs, device, ... }:
+{ self, device, ... }:
 let
   user = "kamov";
 in
@@ -50,16 +50,13 @@ in
     taps = [ ];
     brews = [
       "dosbox-x"
-      "gh"
       "gpg"
-      "maven"
       "mpv"
       "pinentry-mac"
       "python"
     ];
     casks = [
       "anki"
-      "calibre"
       "discord"
       "element"
       "google-chrome"
@@ -70,10 +67,6 @@ in
       "nolight132/tap/sonora"
       "microsoft-teams"
       "vlc"
-      "chatgpt"
-      "codex"
-      "unsloth"
-      "oracle-jdk"
 
       # Tools
       "db-browser-for-sqlite"
@@ -86,7 +79,6 @@ in
       "obsidian"
       "visual-studio-code"
       "zed"
-      "chatgpt"
 
       # Proton
       "proton-mail"
@@ -94,6 +86,10 @@ in
 
       # C#
       "linqpad"
+
+      # AI
+      "mistral-vibe-app"
+      "unsloth"
     ];
   };
 
@@ -163,11 +159,11 @@ in
           "/Applications/NetNewsWire.app"
           "/Applications/Firefox.app"
           "/Applications/Obsidian.app"
-          "/Applications/calibre.app"
           "/Applications/Proton Mail.app"
           "/Applications/Sonora.app"
           "/Applications/Ghostty.app"
           "/Applications/Discord.app"
+          "/Applications/Vibe.app"
         ];
       };
     };

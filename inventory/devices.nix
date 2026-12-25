@@ -95,9 +95,6 @@ in
       ../modules
       ../hosts/megumu
     ];
-    home = {
-      kamov = ../hosts/megumu/home/kamov.nix;
-    };
     vpn = {
       ip = "fd01::1";
       pubkey = "DML57aZ4EKYT330ncFL5j6aj4wlWyArfKzwjuCF0jAs=";
