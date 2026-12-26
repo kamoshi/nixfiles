@@ -27,7 +27,6 @@ in
     ./services/forgejo.nix
     ./services/miniflux.nix
     ./services/navidrome.nix
-    ./services/syncthing.nix
   ];
 
   nix = {
@@ -52,14 +51,10 @@ in
 
       substituters = [
         "https://cache.nixos.org/"
-        "https://cache.internal/public"
-        "https://cache.m920x.internal"
       ];
 
       trusted-public-keys = [
         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-        "public:n5UH+BEYbbqsgK/CGAYJomrmaD/zYTJ8BstI7+QB7TI="
-        "cache.m920x.internal:lOwn2uSR4IjZoqwi6InnuqoyoGNlMXXuRZ9c9k3Ect0="
       ];
     };
   };
@@ -97,7 +92,6 @@ in
   nix.settings.trusted-users = [
     "root"
     "@wheel"
-    "kamov"
   ];
 
   # console = {
@@ -121,7 +115,6 @@ in
     vim
     wget
     fish
-    sshfs
     ncdu
     gnumake
   ];

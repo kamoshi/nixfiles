@@ -5,7 +5,6 @@
     path = {
       aya = "~/nix";
       momiji = "~/nix";
-      megumu = "~/nix";
       m920x = "~/nix";
     };
   };
