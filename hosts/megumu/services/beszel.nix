@@ -26,8 +26,27 @@
 
   systemd.services.beszel-agent.serviceConfig = {
     StateDirectory = "beszel-agent";
+
     IPAddressDeny = "any";
     IPAddressAllow = [ "fd01::2/128" ];
+
+    NoNewPrivileges = true;
+    CapabilityBoundingSet = "";
+    AmbientCapabilities = "";
+
+    ProtectProc = "invisible";
+    ProcSubset = "pid";
+
+    ProtectHome = true;
+    PrivateTmp = true;
+    PrivateDevices = true;
+    PrivateUsers = true;
+
+    RestrictAddressFamilies = [
+      "AF_UNIX"
+      "AF_INET"
+      "AF_INET6"
+    ];
   };
 
   networking.firewall.extraInputRules = ''
