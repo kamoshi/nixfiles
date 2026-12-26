@@ -37,7 +37,6 @@
     ProtectProc = "invisible";
     ProcSubset = "pid";
 
-    ProtectHome = true;
     PrivateTmp = true;
     PrivateDevices = true;
     PrivateUsers = true;
